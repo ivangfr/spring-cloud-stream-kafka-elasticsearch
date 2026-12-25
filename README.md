@@ -29,9 +29,9 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 > **Note:** In [`docker-swarm-environment`](https://github.com/ivangfr/docker-swarm-environment) repository, it is shown how to deploy this project into a cluster of Docker Engines in swarm mode.
 
-## Project Architecture
+## Project Overview
 
-![Project Architecture](documentation/project-diagram.jpeg)
+![Project Overview](documentation/project-overview.png)
 
 ## Applications
 
@@ -228,13 +228,13 @@ Inside the `spring-cloud-stream-kafka-elasticsearch` root folder, run the follow
 
   `Eureka` can be accessed at http://localhost:8761
 
-  ![Eureka](documentation/eureka.jpg)
+  ![Eureka](documentation/eureka.png)
 
 - **Zipkin**
 
   `Zipkin` can be accessed at http://localhost:9411
 
-  ![Zipkin](documentation/zipkin.jpg)
+  ![Zipkin](documentation/zipkin.png)
 
 - **Kafdrop**
 
