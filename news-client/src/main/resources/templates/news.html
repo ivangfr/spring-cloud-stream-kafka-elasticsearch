@@ -3,89 +3,211 @@
   <head>
     <meta charset="UTF-8" />
     <title>News-Client</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #030712;
+      }
+
+      /* Scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111827;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #374151;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4b5563;
+      }
+
+      /* Fade-in for newly inserted news items */
+      .news-insert {
+        animation: fadeIn 0.3s ease-in-out;
+      }
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* WebSocket toggle switch */
+      #webSocketSwitch:checked ~ .toggle-track {
+        background-color: #0d9488;
+      }
+      #webSocketSwitch:checked ~ .toggle-track .toggle-dot {
+        transform: translateX(1rem);
+      }
+      #webSocketSwitch:disabled ~ .toggle-track {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    </style>
   </head>
 
-  <body>
+  <body class="min-h-screen text-gray-200">
     <main>
-      <header>
-        <nav>
-          <div class="ui stackable large menu">
-            <a th:href="@{/}" class="header item">News-Client</a>
-            <div class="item">
-              <form
-                th:action="@{/search}"
-                th:object="${searchRequest}"
-                method="post"
-              >
-                <div class="ui action input">
-                  <input type="text" id="searchInput" th:field="*{text}" />
-                  <button class="ui teal icon button" type="submit">
-                    <i class="search icon"></i>
-                  </button>
-                </div>
-              </form>
-            </div>
-            <div class="right menu">
-              <div class="item">
-                <a th:href="@{/}" class="ui teal button"
-                  ><i class="refresh icon"></i>Manual Sync</a
-                >
-              </div>
-              <div class="item">
-                <div id="webSocketSwitch" class="ui slider checkbox disabled">
-                  <input type="checkbox" checked="checked" />
-                  <label>WebSocket</label>
-                </div>
-              </div>
-            </div>
-          </div>
-        </nav>
-      </header>
+      <!-- Navbar -->
+      <nav class="border-b border-gray-800 bg-gray-900/80 backdrop-blur">
+        <div
+          class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <a
+            th:href="@{/}"
+            class="flex items-center gap-2 text-lg font-bold tracking-tight text-teal-400"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h6v3H6v-3Z"
+              />
+            </svg>
+            News-Client
+          </a>
 
-      <div class="ui text container">
-        <div class="ui teal segment" style="margin-top: 10px">
-          <div id="newsList" class="ui unstackable divided items">
-            <div class="item" th:each="news : ${newsList.content}">
-              <div class="image">
-                <img
-                  th:src="@{${'/img/' + news.category + '.jpg'}}"
-                  style="width: 150px; height: 120px"
+          <!-- Search -->
+          <form
+            th:action="@{/search}"
+            th:object="${searchRequest}"
+            method="post"
+          >
+            <div class="relative flex">
+              <input
+                type="text"
+                id="searchInput"
+                th:field="*{text}"
+                placeholder="Search news..."
+                class="w-full rounded-l-lg border border-gray-700 bg-gray-800 py-2 pl-4 pr-4 text-sm text-gray-200 placeholder-gray-500 outline-none transition focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+              />
+              <button
+                type="submit"
+                class="rounded-r-lg border-l border-gray-700 bg-teal-600 px-3 text-white transition hover:bg-teal-500"
+                aria-label="Search"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="flex items-center gap-4">
+            <!-- Manual sync -->
+            <a
+              th:href="@{/}"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-teal-500"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
                 />
-              </div>
-              <div class="content">
-                <div class="meta" style="float: right">
+              </svg>
+              Manual Sync
+            </a>
+
+            <!-- WebSocket toggle -->
+            <label class="flex cursor-pointer items-center gap-2">
+              <input
+                id="webSocketSwitch"
+                type="checkbox"
+                checked="checked"
+                class="hidden"
+              />
+              <span
+                class="toggle-track relative inline-flex h-5 w-9 items-center rounded-full bg-gray-700 transition-colors"
+              >
+                <span
+                  class="toggle-dot inline-block h-4 w-4 translate-x-0.5 rounded-full bg-white transition-transform"
+                ></span>
+              </span>
+              <span class="text-sm font-medium text-gray-300">WebSocket</span>
+            </label>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mx-auto max-w-5xl px-4 py-6">
+        <!-- News list -->
+        <div
+          id="newsList"
+          class="divide-y divide-gray-800 overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-lg"
+        >
+          <div class="flex gap-5 p-5" th:each="news : ${newsList.content}">
+            <img
+              th:src="@{${'/img/' + news.category + '.jpg'}}"
+              th:alt="${news.category}"
+              class="h-20 w-28 flex-shrink-0 rounded-lg object-cover"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="mb-1 flex items-start justify-between gap-4">
+                <span
+                  class="rounded-full bg-teal-900/40 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-teal-300 ring-1 ring-teal-700/50"
+                  th:text="${#strings.toUpperCase(news.category)}"
+                >
+                  Category
+                </span>
+                <span class="text-xs text-gray-500">
                   <span
                     th:text="${#dates.format(news.datetime, 'dd-MMM-yyyy HH:mm:ss')}"
                     >Datetime</span
                   >
-                </div>
-                <div
-                  class="ui medium blue header"
-                  th:text="${#strings.toUpperCase(news.category)}"
-                >
-                  Category
-                </div>
-                <div class="ui divider"></div>
-                <div class="ui large header" th:text="${news.title}">Title</div>
-                <div class="description">
-                  <p th:text="${news.text}">Text</p>
-                </div>
+                </span>
               </div>
+              <h2
+                class="text-lg font-semibold text-gray-100"
+                th:text="${news.title}"
+              >
+                Title
+              </h2>
+              <p
+                class="mt-1 text-sm leading-relaxed text-gray-400"
+                th:text="${news.text}"
+              >
+                Text
+              </p>
             </div>
           </div>
         </div>
       </div>
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>
