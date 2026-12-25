@@ -19,7 +19,7 @@ public class NewsController {
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
   public News createNew(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
-    News news = News.from(createNewsRequest);
+    News news = createNewsRequest.toDomain();
     newsEventEmitter.newsCreated(news);
     return news;
   }

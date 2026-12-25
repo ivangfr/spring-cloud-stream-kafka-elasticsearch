@@ -214,7 +214,7 @@ Inside the `spring-cloud-stream-kafka-elasticsearch` root folder, run the follow
   ./start-apps.sh
   ```
 
-## Applications URLs
+## Application URLs
 
 | Application | URL |
 |-------------|-----|
@@ -284,6 +284,18 @@ Inside the `spring-cloud-stream-kafka-elasticsearch` root folder, run the follow
   ```bash
   docker compose down -v
   ```
+
+## Running Tests
+
+To run all tests, in a terminal and inside the `spring-cloud-stream-kafka-elasticsearch` root folder, run the following command:
+```bash
+./mvnw clean test
+```
+
+To run the tests of one module, add `--projects <module>`. For instance, to run the `producer-api` tests:
+```bash
+./mvnw clean test --projects producer-api
+```
 
 ## Cleanup
 
