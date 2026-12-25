@@ -292,6 +292,22 @@ To remove the Docker images created by this project, in a terminal and inside th
 ./remove-docker-images.sh
 ```
 
+## Code Formatting
+
+This project enforces consistent formatting using the [Spotless](https://github.com/diffplug/spotless/tree/main/plugin-maven) Maven plugin with [google-java-format](https://github.com/google/google-java-format) (GOOGLE style) for Java and [Prettier](https://prettier.io/) for JS/HTML (used by the `news-client`).
+
+- **Check formatting**:
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- **Auto-fix formatting**:
+  ```bash
+  ./mvnw spotless:apply
+  ```
+
+Formatting is enforced automatically during `./mvnw test`.
+
 ## How to optimize GIFs and PNGs in documentation folder
 
 \[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)

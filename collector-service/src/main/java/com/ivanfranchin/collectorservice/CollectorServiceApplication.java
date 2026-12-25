@@ -8,7 +8,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 public class CollectorServiceApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(CollectorServiceApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(CollectorServiceApplication.class, args);
+  }
 }

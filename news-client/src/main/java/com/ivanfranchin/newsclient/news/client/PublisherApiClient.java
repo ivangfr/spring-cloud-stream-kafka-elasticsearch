@@ -12,11 +12,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient("publisher-api")
 public interface PublisherApiClient {
 
-    @GetMapping("/api/news")
-    MyPage<News> listNewsByPage(@RequestParam Integer page, @RequestParam Integer size,
-                                @RequestParam String sort);
+  @GetMapping("/api/news")
+  MyPage<News> listNewsByPage(
+      @RequestParam Integer page, @RequestParam Integer size, @RequestParam String sort);
 
-    @PutMapping("/api/news/search")
-    MyPage<News> searchNewsByPage(@RequestBody SearchRequest searchRequest, @RequestParam Integer page,
-                                  @RequestParam Integer size, @RequestParam String sort);
+  @PutMapping("/api/news/search")
+  MyPage<News> searchNewsByPage(
+      @RequestBody SearchRequest searchRequest,
+      @RequestParam Integer page,
+      @RequestParam Integer size,
+      @RequestParam String sort);
 }

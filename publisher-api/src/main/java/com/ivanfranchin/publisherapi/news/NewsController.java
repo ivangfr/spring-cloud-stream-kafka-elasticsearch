@@ -20,21 +20,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/news")
 public class NewsController {
 
-    private final NewsService newsService;
+  private final NewsService newsService;
 
-    @GetMapping
-    public Page<News> getNews(@ParameterObject Pageable pageable) {
-        return newsService.listAllNewsByPage(pageable);
-    }
+  @GetMapping
+  public Page<News> getNews(@ParameterObject Pageable pageable) {
+    return newsService.listAllNewsByPage(pageable);
+  }
 
-    @GetMapping("/{id}")
-    public News getNewsById(@PathVariable String id) {
-        return newsService.validateAndGetNewsById(id);
-    }
+  @GetMapping("/{id}")
+  public News getNewsById(@PathVariable String id) {
+    return newsService.validateAndGetNewsById(id);
+  }
 
-    @Operation(description = "This endpoint queries the 'string' provided in the fields 'title', 'text', and 'category'.")
-    @PutMapping("/search")
-    public Page<News> searchNews(@Valid @RequestBody SearchRequest searchRequest, @ParameterObject Pageable pageable) {
-        return newsService.search(searchRequest.text(), pageable);
-    }
+  @Operation(
+      description =
+          "This endpoint queries the 'string' provided in the fields 'title', 'text', and 'category'.")
+  @PutMapping("/search")
+  public Page<News> searchNews(
+      @Valid @RequestBody SearchRequest searchRequest, @ParameterObject Pageable pageable) {
+    return newsService.search(searchRequest.text(), pageable);
+  }
 }

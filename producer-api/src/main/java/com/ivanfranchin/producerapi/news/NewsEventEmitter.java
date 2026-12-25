@@ -15,24 +15,29 @@ import org.springframework.util.MimeType;
 @Component
 public class NewsEventEmitter {
 
-    private final StreamBridge streamBridge;
+  private final StreamBridge streamBridge;
 
-    @Value("${spring.cloud.stream.bindings.news-out-0.content-type}")
-    private String newsOutMimeType;
+  @Value("${spring.cloud.stream.bindings.news-out-0.content-type}")
+  private String newsOutMimeType;
 
-    public void newsCreated(News news) {
-        NewsEvent newsEvent = NewsEvent.newBuilder()
-                .setId(news.id())
-                .setTitle(news.title())
-                .setText(news.text())
-                .setDatetime(news.datetime())
-                .build();
+  public void newsCreated(News news) {
+    NewsEvent newsEvent =
+        NewsEvent.newBuilder()
+            .setId(news.id())
+            .setTitle(news.title())
+            .setText(news.text())
+            .setDatetime(news.datetime())
+            .build();
 
-        Message<NewsEvent> message = MessageBuilder.withPayload(newsEvent)
-                .setHeader("partitionKey", newsEvent.getId().toString())
-                .build();
-        streamBridge.send("news-out-0", message, MimeType.valueOf(newsOutMimeType));
+    Message<NewsEvent> message =
+        MessageBuilder.withPayload(newsEvent)
+            .setHeader("partitionKey", newsEvent.getId().toString())
+            .build();
+    streamBridge.send("news-out-0", message, MimeType.valueOf(newsOutMimeType));
 
-        log.info("NewsEvent with id '{}' and title '{}' sent to bus.", message.getPayload().getId(), message.getPayload().getTitle());
-    }
+    log.info(
+        "NewsEvent with id '{}' and title '{}' sent to bus.",
+        message.getPayload().getId(),
+        message.getPayload().getTitle());
+  }
 }
