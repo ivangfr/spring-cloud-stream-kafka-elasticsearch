@@ -8,10 +8,9 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @Document(indexName = "news", createIndex = false)
 public class News {
 
-    @Id
-    private String id;
-    private String title;
-    private String text;
-    private String category;
-    private String datetime;
+  @Id private String id;
+  private String title;
+  private String text;
+  private String category;
+  private String datetime;
 }

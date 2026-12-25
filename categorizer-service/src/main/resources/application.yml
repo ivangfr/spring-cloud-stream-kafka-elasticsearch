@@ -15,7 +15,7 @@ spring:
         news-in-0:
           destination: com.ivanfranchin.newspipeline.producer.news
           content-type: application/*+avro
-          group: categorigerGroup
+          group: categorizerGroup
           consumer:
             max-attempts: 4
             back-off-initial-interval: 10000

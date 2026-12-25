@@ -9,5 +9,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface NewsRepository extends ElasticsearchRepository<News, String> {
 
-    Page<News> findByTitleOrTextOrCategoryAllIgnoreCase(String title, String text, String category, Pageable pageable);
+  Page<News> findByTitleOrTextOrCategoryAllIgnoreCase(
+      String title, String text, String category, Pageable pageable);
 }

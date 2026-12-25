@@ -14,13 +14,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/news")
 public class NewsController {
 
-    private final NewsEventEmitter newsEventEmitter;
+  private final NewsEventEmitter newsEventEmitter;
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public News createNew(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
-        News news = News.from(createNewsRequest);
-        newsEventEmitter.newsCreated(news);
-        return news;
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public News createNew(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
+    News news = createNewsRequest.toDomain();
+    newsEventEmitter.newsCreated(news);
+    return news;
+  }
 }

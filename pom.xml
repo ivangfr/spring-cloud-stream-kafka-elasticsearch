@@ -4,7 +4,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.0</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.ivanfranchin</groupId>
@@ -28,6 +28,7 @@
     </scm>
     <properties>
         <java.version>25</java.version>
+        <spotless.version>3.12.0</spotless.version>
     </properties>
     <modules>
         <module>eureka-server</module>
@@ -38,4 +39,49 @@
         <module>news-client</module>
         <module>commons-news</module>
     </modules>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.version}</version>
+                <configuration>
+                    <java>
+                        <googleJavaFormat>
+                            <style>GOOGLE</style>
+                        </googleJavaFormat>
+                        <removeUnusedImports/>
+                        <forbidWildcardImports/>
+                        <formatAnnotations/>
+                    </java>
+                    <javascript>
+                        <includes>
+                            <include>src/main/resources/static/**/*.js</include>
+                        </includes>
+                        <prettier/>
+                    </javascript>
+                    <formats>
+                        <format>
+                            <includes>
+                                <include>src/main/resources/templates/**/*.html</include>
+                            </includes>
+                            <prettier>
+                                <config>
+                                    <parser>html</parser>
+                                </config>
+                            </prettier>
+                        </format>
+                    </formats>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <phase>validate</phase>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

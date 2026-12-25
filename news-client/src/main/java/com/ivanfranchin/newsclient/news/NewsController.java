@@ -18,31 +18,33 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class NewsController {
 
-    private final PublisherApiClient publisherApiClient;
+  private final PublisherApiClient publisherApiClient;
 
-    @GetMapping(value = {"/"})
-    public String getNews(@RequestParam(required = false) Integer page,
-                          @RequestParam(required = false) Integer size,
-                          @RequestParam(required = false, defaultValue = "datetime,desc") String sort,
-                          Model model) {
-        model.addAttribute("searchRequest", new SearchRequest());
-        model.addAttribute("newsList", publisherApiClient.listNewsByPage(page, size, sort));
-        return "news";
-    }
+  @GetMapping(value = {"/"})
+  public String getNews(
+      @RequestParam(required = false) Integer page,
+      @RequestParam(required = false) Integer size,
+      @RequestParam(required = false, defaultValue = "datetime,desc") String sort,
+      Model model) {
+    model.addAttribute("searchRequest", new SearchRequest());
+    model.addAttribute("newsList", publisherApiClient.listNewsByPage(page, size, sort));
+    return "news";
+  }
 
-    @PostMapping("/search")
-    public String searchNews(@RequestParam(required = false) Integer page,
-                             @RequestParam(required = false) Integer size,
-                             @RequestParam(required = false, defaultValue = "datetime,desc") String sort,
-                             @ModelAttribute SearchRequest searchRequest,
-                             Model model) {
-        MyPage<News> result;
-        if (searchRequest.getText().trim().isEmpty()) {
-            result = publisherApiClient.listNewsByPage(page, size, sort);
-        } else {
-            result = publisherApiClient.searchNewsByPage(searchRequest, page, size, sort);
-        }
-        model.addAttribute("newsList", result);
-        return "news";
+  @PostMapping("/search")
+  public String searchNews(
+      @RequestParam(required = false) Integer page,
+      @RequestParam(required = false) Integer size,
+      @RequestParam(required = false, defaultValue = "datetime,desc") String sort,
+      @ModelAttribute SearchRequest searchRequest,
+      Model model) {
+    MyPage<News> result;
+    if (searchRequest.getText().trim().isEmpty()) {
+      result = publisherApiClient.listNewsByPage(page, size, sort);
+    } else {
+      result = publisherApiClient.searchNewsByPage(searchRequest, page, size, sort);
     }
+    model.addAttribute("newsList", result);
+    return "news";
+  }
 }

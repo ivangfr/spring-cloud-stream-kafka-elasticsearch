@@ -8,7 +8,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 public class ProducerApiApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(ProducerApiApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(ProducerApiApplication.class, args);
+  }
 }
