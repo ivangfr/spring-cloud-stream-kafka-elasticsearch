@@ -1,7 +1,7 @@
 package com.ivanfranchin.publisherapi.news;
 
+import com.ivanfranchin.publisherapi.news.dto.NewsResponse;
 import com.ivanfranchin.publisherapi.news.dto.SearchRequest;
-import com.ivanfranchin.publisherapi.news.model.News;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,21 +23,21 @@ public class NewsController {
   private final NewsService newsService;
 
   @GetMapping
-  public Page<News> getNews(@ParameterObject Pageable pageable) {
-    return newsService.listAllNewsByPage(pageable);
+  public Page<NewsResponse> getNews(@ParameterObject Pageable pageable) {
+    return newsService.listAllNewsByPage(pageable).map(NewsResponse::from);
   }
 
   @GetMapping("/{id}")
-  public News getNewsById(@PathVariable String id) {
-    return newsService.validateAndGetNewsById(id);
+  public NewsResponse getNewsById(@PathVariable String id) {
+    return NewsResponse.from(newsService.validateAndGetNewsById(id));
   }
 
   @Operation(
       description =
           "This endpoint queries the 'string' provided in the fields 'title', 'text', and 'category'.")
   @PutMapping("/search")
-  public Page<News> searchNews(
+  public Page<NewsResponse> searchNews(
       @Valid @RequestBody SearchRequest searchRequest, @ParameterObject Pageable pageable) {
-    return newsService.search(searchRequest.text(), pageable);
+    return newsService.search(searchRequest.text(), pageable).map(NewsResponse::from);
   }
 }

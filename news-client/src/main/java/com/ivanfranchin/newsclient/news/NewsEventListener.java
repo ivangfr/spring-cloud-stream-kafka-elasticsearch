@@ -2,7 +2,6 @@ package com.ivanfranchin.newsclient.news;
 
 import com.ivanfranchin.commonsnews.avro.NewsEvent;
 import com.ivanfranchin.newsclient.news.dto.News;
-import com.ivanfranchin.newsclient.util.DateTimeUtil;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import lombok.RequiredArgsConstructor;
@@ -37,16 +36,7 @@ public class NewsEventListener {
           messageHeaders.get(
               IntegrationMessageHeaderAccessor.DELIVERY_ATTEMPT, AtomicInteger.class));
 
-      simpMessagingTemplate.convertAndSend("/topic/news", createNews(newsEvent));
+      simpMessagingTemplate.convertAndSend("/topic/news", News.from(newsEvent));
     };
-  }
-
-  private News createNews(NewsEvent newsEvent) {
-    return new News(
-        newsEvent.getId().toString(),
-        newsEvent.getTitle().toString(),
-        newsEvent.getText().toString(),
-        DateTimeUtil.fromStringToDate(newsEvent.getDatetime().toString()),
-        newsEvent.getCategory().toString());
   }
 }
